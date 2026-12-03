@@ -1,0 +1,6 @@
+
+__pycache__/
+.pytest_cache/
+*.pyc
+finances.json
+finances_backup.json
