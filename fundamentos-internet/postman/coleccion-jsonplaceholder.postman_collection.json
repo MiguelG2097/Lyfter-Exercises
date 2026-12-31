@@ -1,0 +1,402 @@
+{
+  "info": {
+    "_postman_id": "bf49fb35-47ee-4dee-99a6-aa9b65a2e197",
+    "name": "JSONPlaceholder",
+    "description": "Fundamentos de Internet · Lyfter. Seleccionar el entorno JSONPlaceholder - Práctica y ejecutar en orden. Las escrituras son simuladas. Cada solicitud tiene pruebas de estado, formato y contenido.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Consultar publicación",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/posts/{{postId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "{{postId}}"
+          ]
+        },
+        "description": "Leer el título original de la publicación 1."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Content-Type indica JSON\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});",
+              "const publicacion = pm.response.json();",
+              "pm.test(\"La publicación incluye el ID solicitado y un título\", function () {",
+              "    pm.expect(publicacion.id).to.equal(Number(pm.environment.get(\"postId\")));",
+              "    pm.expect(publicacion.title).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "pm.collectionVariables.set(\"tituloOriginal\", publicacion.title);"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "1. Consultar publicación · 200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "Leer el título original de la publicación 1."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"userId\": 1,\n  \"id\": 1,\n  \"title\": \"sunt aut facere repellat provident occaecati excepturi optio reprehenderit\",\n  \"body\": \"quia et suscipit\\nsuscipit recusandae consequuntur expedita et cum\\nreprehenderit molestiae ut ut quas totam\\nnostrum rerum est autem sunt rem eveniet architecto\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. Crear publicación",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        },
+        "description": "Simular la creación de un aviso. El identificador de la respuesta no se guarda en el servidor.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Agenda de citas\",\n  \"body\": \"Nuevos horarios disponibles para reservar citas.\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado HTTP 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "pm.test(\"Content-Type indica JSON\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});",
+              "const publicacion = pm.response.json();",
+              "pm.test(\"La respuesta incluye un ID y los datos enviados\", function () {",
+              "    pm.expect(publicacion.id).to.be.a(\"number\");",
+              "    pm.expect(publicacion).to.deep.include(JSON.parse(pm.request.body.raw));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "2. Crear publicación · 201 Created",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/posts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            },
+            "description": "Simular la creación de un aviso. El identificador de la respuesta no se guarda en el servidor.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Agenda de citas\",\n  \"body\": \"Nuevos horarios disponibles para reservar citas.\",\n  \"userId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Location",
+              "value": "https://jsonplaceholder.typicode.com/posts/101"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"title\": \"Agenda de citas\",\n  \"body\": \"Nuevos horarios disponibles para reservar citas.\",\n  \"userId\": 1,\n  \"id\": 101\n}"
+        }
+      ]
+    },
+    {
+      "name": "3. Actualizar título",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/posts/{{postId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "{{postId}}"
+          ]
+        },
+        "description": "Cambiar únicamente el título de la publicación 1, no el del recurso simulado del POST.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Agenda de citas actualizada\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Content-Type indica JSON\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});",
+              "const publicacion = pm.response.json();",
+              "pm.test(\"Cambia el título del recurso indicado\", function () {",
+              "    pm.expect(publicacion.id).to.equal(Number(pm.environment.get(\"postId\")));",
+              "    pm.expect(publicacion.title).to.equal(JSON.parse(pm.request.body.raw).title);",
+              "    pm.expect(publicacion).to.have.property(\"body\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "3. Actualizar título · 200 OK",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "Cambiar únicamente el título de la publicación 1, no el del recurso simulado del POST.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Agenda de citas actualizada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"userId\": 1,\n  \"id\": 1,\n  \"title\": \"Agenda de citas actualizada\",\n  \"body\": \"quia et suscipit\\nsuscipit recusandae consequuntur expedita et cum\\nreprehenderit molestiae ut ut quas totam\\nnostrum rerum est autem sunt rem eveniet architecto\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "4. Comprobar persistencia",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/posts/{{postId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "{{postId}}"
+          ]
+        },
+        "description": "Comparar con la primera consulta: la API devuelve otra vez el título original."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Content-Type indica JSON\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});",
+              "const publicacion = pm.response.json();",
+              "pm.test(\"El GET devuelve el título original, no el del PATCH\", function () {",
+              "    pm.expect(publicacion.id).to.equal(Number(pm.environment.get(\"postId\")));",
+              "    pm.expect(publicacion.title).not.to.equal(\"Agenda de citas actualizada\");",
+              "    const original = pm.collectionVariables.get(\"tituloOriginal\");",
+              "    if (original !== undefined) {",
+              "        pm.expect(publicacion.title).to.equal(original);",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "4. Comprobar persistencia · 200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "Comparar con la primera consulta: la API devuelve otra vez el título original."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"userId\": 1,\n  \"id\": 1,\n  \"title\": \"sunt aut facere repellat provident occaecati excepturi optio reprehenderit\",\n  \"body\": \"quia et suscipit\\nsuscipit recusandae consequuntur expedita et cum\\nreprehenderit molestiae ut ut quas totam\\nnostrum rerum est autem sunt rem eveniet architecto\"\n}"
+        }
+      ]
+    }
+  ]
+}
